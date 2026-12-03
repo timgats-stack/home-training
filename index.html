@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Дома, 8 недель</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f5f2;
+      --ink: #1c1b19;
+      --muted: #5e5a54;
+      --line: #e2ddd4;
+      --card: #fff;
+      --accent: #1f4fd8;
+      --warn-bg: #fff6e8;
+      --warn: #8a4b08;
+      --stop-bg: #fdecec;
+      --stop: #8d1d1d;
+      --info: #e8eefc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161614;
+        --ink: #f3f0ea;
+        --muted: #b7b1a8;
+        --line: #2e2c28;
+        --card: #201e1b;
+        --accent: #8eafff;
+        --warn-bg: #2c2416;
+        --warn: #f0c27a;
+        --stop-bg: #2c1818;
+        --stop: #f0a8a8;
+        --info: #1c2436;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 17px/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    h1 { font-size: 32px; line-height: 1.15; margin: 0 0 8px; }
+    h2 { font-size: 22px; margin: 36px 0 8px; }
+    h3 { font-size: 18px; margin: 0 0 6px; }
+    p { margin: 8px 0; }
+    .muted { color: var(--muted); }
+    .small { color: var(--muted); font-size: 14px; }
+    a { color: var(--accent); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 12px;
+    }
+    .stat b { display: block; font-size: 22px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .note {
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      margin: 14px 0;
+    }
+    .note.warn { background: var(--warn-bg); color: var(--warn); }
+    .note.stop { background: var(--stop-bg); color: var(--stop); }
+    .note strong { display: block; margin-bottom: 4px; }
+    .wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+    button {
+      font: inherit;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    svg { width: 100%; height: auto; display: block; background: var(--card); border: 1px solid var(--line); }
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Дома, 8 недель</h1>
+  <p class="muted">Три короткие тренировки и ходьба. Цель на этот цикл — вернуться к 75–76 кг и уменьшить живот за счёт еды, шагов и более ровного таза. Не спортивный результат.</p>
+
+  <div class="stats">
+    <div class="stat"><b>34</b><span>года, 173 см</span></div>
+    <div class="stat"><b>79–80</b><span>кг сейчас</span></div>
+    <div class="stat"><b>26,6</b><span>ИМТ, чуть выше 25</span></div>
+    <div class="stat"><b>75–76</b><span>кг, первая цель</span></div>
+    <div class="stat"><b>3 × 40</b><span>мин тренировки в неделю</span></div>
+  </div>
+
+  <div class="note warn">
+    <strong>Колени и поясница задают границы</strong>
+    Скакалку не трогаем первые 6 недель. Колено не дожимаем в полный замок. Глубина приседа — до стула и до комфорта. Поясницу не прогибаем сильнее: на мосте, тяге и планке рёбра остаются опущенными. Это план тренировок вокруг ограничений, не диагноз сухожилий.
+  </div>
+
+  <h2>Неделя</h2>
+  <p class="muted">Дни можно сдвинуть. Между A, B и C нужен хотя бы один спокойный день. Ходьба — основная работа на вес и выносливость, тренировки её не заменяют.</p>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>День</th><th>Что делать</th><th>Сколько</th></tr></thead>
+      <tbody>
+        <tr><td>Пн</td><td>Сессия A, тяга и спина</td><td>35–45 мин</td></tr>
+        <tr><td>Вт</td><td>Обычная ходьба</td><td>30–45 мин</td></tr>
+        <tr><td>Ср</td><td>Сессия B, ноги без удара</td><td>35–45 мин</td></tr>
+        <tr><td>Чт</td><td>Ходьба и короткая подвижность</td><td>30–45 мин</td></tr>
+        <tr><td>Пт</td><td>Сессия C, жим и осанка</td><td>35–45 мин</td></tr>
+        <tr><td>Сб</td><td>Прогулка длиннее или полный отдых</td><td>45–70 мин</td></tr>
+        <tr><td>Вс</td><td>Отдых. Встать из-за стола каждый час и в будни</td><td>3–5 мин</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Пример ритма, не жёсткое расписание. Источник: данные на 9 ноября 2026, рост 173 см, вес 79–80 кг.</p>
+
+  <h2>Куда ставить кольца</h2>
+  <p>Встаньте прямо рядом с кольцами и выставьте их напротив ориентира на теле. Ремень короче — кольца ближе к потолку, тело остаётся почти вертикальным, легче. Ремень длиннее — кольца ближе к полу, тело ложится горизонтально, тяжелее. И тяга, и отжимание тяжелеют одинаково, когда кольца опускаются.</p>
+  <svg viewBox="0 0 640 210" role="img" aria-label="Две тяги сбоку: при кольцах на уровне пупка тело почти стоит, при кольцах на уровне колена тело почти лежит.">
+    <text x="20" y="18" fill="currentColor" font-size="13">Кольца на пупке — легче</text>
+    <text x="340" y="18" fill="currentColor" font-size="13">Кольца на колене — тяжелее</text>
+    <line x1="20" y1="36" x2="300" y2="36" stroke="currentColor" opacity="0.35"/>
+    <line x1="150" y1="36" x2="168" y2="78" stroke="currentColor" opacity="0.45"/>
+    <circle cx="172" cy="84" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+    <line x1="70" y1="168" x2="164" y2="92" stroke="currentColor" stroke-width="3"/>
+    <circle cx="158" cy="86" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text x="20" y="196" fill="currentColor" opacity="0.7" font-size="12">Тянете грудь вверх, к кольцам</text>
+    <line x1="340" y1="36" x2="620" y2="36" stroke="currentColor" opacity="0.35"/>
+    <line x1="470" y1="36" x2="500" y2="148" stroke="currentColor" opacity="0.45"/>
+    <circle cx="506" cy="154" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+    <line x1="390" y1="168" x2="498" y2="156" stroke="currentColor" stroke-width="3"/>
+    <circle cx="512" cy="150" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text x="340" y="196" fill="currentColor" opacity="0.7" font-size="12">То же движение, тело уже горизонтально</text>
+    <line x1="20" y1="172" x2="300" y2="172" stroke="currentColor" opacity="0.35"/>
+    <line x1="340" y1="172" x2="620" y2="172" stroke="currentColor" opacity="0.35"/>
+  </svg>
+  <div class="wrap" style="margin-top:12px">
+    <table>
+      <thead><tr><th>Упражнение</th><th>Высота, стоя рядом</th><th>Куда двигать руки</th></tr></thead>
+      <tbody>
+        <tr><td>Тяга</td><td>Пупок, около 100 см от пола</td><td>Назад к нижним рёбрам. Локти скользят вдоль боков</td></tr>
+        <tr><td>Отжимание</td><td>Пупок, около 100 см от пола</td><td>От груди вниз, пока руки не выпрямятся. Грудь опускается между колец</td></tr>
+        <tr><td>Тяга к лицу</td><td>Подбородок, около 150 см</td><td>К щекам. Локти уходят в стороны, не назад вдоль пояса</td></tr>
+        <tr><td>Присед</td><td>Грудь, около 125 см</td><td>Никуда. Руки почти прямые, кольца только не дают упасть</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Сантиметры — для роста 173 см, один раз проверить рулеткой. Дальше достаточно пупка, груди, подбородка и колена. Оба ремня одной длины.</p>
+
+  <h2>Тренировка</h2>
+  <div class="tabs" role="tablist">
+    <button type="button" aria-pressed="true" data-session="A">A · тяга</button>
+    <button type="button" aria-pressed="false" data-session="B">B · ноги</button>
+    <button type="button" aria-pressed="false" data-session="C">C · жим</button>
+  </div>
+
+  <section data-panel="A">
+    <h3>Тяга и спина</h3>
+    <p class="muted">Тяга: кольца напротив пупка. Отклоняетесь назад и тянете кольца к нижним рёбрам.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Упражнение</th><th>Как</th><th>Доза</th><th>Зачем</th><th>Видео</th></tr></thead>
+      <tbody>
+        <tr><td>Тяга на кольцах</td><td>Кольца на уровне пупка, около 100 см от пола. Пятки на полу, тело прямое, отклониться назад. Тянуть кольца к нижним рёбрам, локти вдоль боков</td><td>3 × 8–12</td><td>Спина и руки. Живот не ронять к полу</td><td><a href="https://www.youtube.com/watch?v=g9h_RkLVPZA" target="_blank" rel="noopener">смотреть</a></td></tr>
+        <tr><td>Присед к стулу</td><td>Кольца на уровне груди, около 125 см. Руки почти прямые, только чтобы не упасть. Сесть и встать. Не висеть на кольцах</td><td>3 × 8</td><td>Ноги. Колено смотрит туда же, куда носок. Не пружинить</td><td><a href="https://www.youtube.com/watch?v=OViE2ghEop0" target="_blank" rel="noopener">смотреть</a></td></tr>
+        <tr><td>Ягодичный мост с лентой</td><td>Glute band easy надеть над коленями, не на сустав. Колени слегка врозь, в ленту. Таз вверх, рёбра вниз, пауза 1 сек</td><td>3 × 12</td><td>Ягодицы. Именно они держат таз и визуально убирают прогиб</td><td><a href="https://www.youtube.com/watch?v=-8peiPaQM64" target="_blank" rel="noopener">смотреть</a></td></tr>
+        <tr><td>Мёртвый жук</td><td>На спине, поясница мягко на коврике. Медленно выпрямить противоположные руку и ногу</td><td>3 × 5 на сторону</td><td>Глубокий пресс. Если поясница отрывается — короче амплитуда</td><td><a href="https://www.youtube.com/watch?v=JrcoGEZn6L4" target="_blank" rel="noopener">смотреть</a></td></tr>
+        <tr><td>Боковая планка с колен</td><td>Колено и предплечье на коврике, таз в линии. Не заваливать плечо</td><td>3 × 20–30 сек на сторону</td><td>Бок корпуса. Опора для поясницы</td><td><a href="https://www.youtube.com/watch?v=S8VFbkSjCsQ" target="_blank" rel="noopener">смотреть</a></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section data-panel="B" hidden>
+    <h3>Ноги без удара</h3>
+    <p class="muted">Никаких прыжков. Колено остаётся чуть мягким, до упора не разгибаем.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Упражнение</th><th>Как</th><th>Доза</th><th>Зачем</th><th>Видео</th></tr></thead>
+      <tbody>
+        <tr><td>Медленный присед к стулу</td><td>3 секунды вниз, спокойно встать. Стул страхует глубину</td><td>3 × 8</td><td>Ноги и контроль колена. Боль выше 3 из 10 — стоп</td><td><a href="https://www.youtube.com/watch?v=OViE2ghEop0" target="_blank" rel="noopener">смотреть</a></td></tr>
+        <tr><td>Шаги в сторону с лентой</td><td>Та же петля над коленями. Короткий шаг, корпус высокий, колени мягко давят в ленту врозь</td><td>3 × 8 шагов в каждую сторону</td><td>Ягодицы и устойчивость. Не прогибаться в пояснице</td><td><a href="https://www.youtube.com/watch?v=y_bqFDQZSHQ" target="_blank" rel="noopener">смотреть</a></td></tr>
+        <tr><td>Наклон тазом назад</td><td>Чуть согнутые колени, таз уходит назад, спина длинная. Руки вдоль бёдер или на кольцах</td><td>3 × 10</td><td>Задняя поверхность бедра и ягодицы. Не округлять и не доламывать поясницу</td><td><a href="https://www.youtube.com/watch?v=ZKEtDQ3auLM" target="_blank" rel="noopener">смотреть</a></td></tr>
+        <tr><td>Птица-собака</td><td>На четвереньках. Вытянуть руку и противоположную ногу, не поднимая их высоко</td><td>3 × 6 на сторону</td><td>Спина. Высокий замах ногой увеличивает прогиб — он не нужен</td><td><a href="https://www.youtube.com/watch?v=S8VFbkSjCsQ" target="_blank" rel="noopener">смотреть</a></td></tr>
+        <tr><td>Мёртвый жук</td><td>Как в сессии A, короче, если поясница уже устала</td><td>2 × 5 на сторону</td><td>Закрепить нейтраль поясницы</td><td><a href="https://www.youtube.com/watch?v=JrcoGEZn6L4" target="_blank" rel="noopener">смотреть</a></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section data-panel="C" hidden>
+    <h3>Жим и осанка</h3>
+    <p class="muted">Отжимание: кольца тоже на пупке. Лицом к полу, толкаете кольца от груди, пока руки не выпрямятся.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Упражнение</th><th>Как</th><th>Доза</th><th>Зачем</th><th>Видео</th></tr></thead>
+      <tbody>
+        <tr><td>Отжимание на кольцах</td><td>Кольца на уровне пупка, около 100 см от пола. Стопы сзади, лицом вниз, тело прямое. Согнуть руки, грудь между колец, затем вытолкнуть кольца от себя</td><td>3 × 6–12</td><td>Грудь, плечи, руки. Таз не проваливать и не задирать</td><td><a href="https://www.youtube.com/watch?v=88bL5A-k-S0" target="_blank" rel="noopener">смотреть</a></td></tr>
+        <tr><td>Тяга к лицу на кольцах</td><td>Кольца на уровне подбородка, около 150 см. Чуть отклониться назад. Тянуть кольца к щекам, локти в стороны</td><td>3 × 10</td><td>Задние плечи и осанка сидя. Поясницей не дотягивать</td><td><a href="https://www.youtube.com/watch?v=Xug5Jp-5TlQ" target="_blank" rel="noopener">смотреть</a></td></tr>
+        <tr><td>Мост без ленты</td><td>Таз вверх, рёбра вниз, ягодицы сжать. Если совсем легко — надеть glute band easy над коленями</td><td>3 × 12</td><td>Ягодицы ещё раз, без нагрузки на сухожилия колена</td><td><a href="https://www.youtube.com/watch?v=Q_Bpj91Yiis" target="_blank" rel="noopener">смотреть</a></td></tr>
+        <tr><td>Боковая планка с колен</td><td>Как в сессии A</td><td>3 × 20–30 сек на сторону</td><td>Бок корпуса</td><td><a href="https://www.youtube.com/watch?v=S8VFbkSjCsQ" target="_blank" rel="noopener">смотреть</a></td></tr>
+        <tr><td>Мёртвый жук</td><td>Медленно, поясница на коврике</td><td>2 × 5 на сторону</td><td>Пресс без скручиваний</td><td><a href="https://www.youtube.com/watch?v=JrcoGEZn6L4" target="_blank" rel="noopener">смотреть</a></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <p>Перед каждой сессией 5 минут: ходьба на месте, 8 медленных <a href="https://www.youtube.com/watch?v=tT00XNqJ3uA" target="_blank" rel="noopener">«кошка-корова»</a>, 8 ягодичных мостов и 8 вставаний со стула. Отдых между подходами 60–90 секунд. Последние повторы медленнее, но ещё 2 получились бы. Если форма ломается — подход закончен.</p>
+  <p class="small">Glute band easy — короткая тканевая петля, 14 кг, когда её растягивают вдвое. Только над коленями. На щиколотки не сдвигать: для колен это жёстче. Руки и спину она не нагружает, это делают кольца.</p>
+  <p class="small">В тяге, отжимании и тяге к лицу не уходите в полностью горизонтальное тело, пока 8 повторов не получаются ровно. В приседе на видео нет колец: ногами то же движение, руками держитесь за кольца. Боковая планка и птица-собака в одном ролике: планка — второй показ, с колен; птица-собака — третий, ногу не задирать. В шагах с лентой оставайтесь выше, чем глубокий присед, если в ролике садятся низко.</p>
+
+  <h2>Как прибавлять</h2>
+  <div class="wrap"><table>
+    <thead><tr><th>Недели</th><th>Тяжесть</th><th>Что менять</th></tr></thead>
+    <tbody>
+      <tr><td>1–2</td><td>Трудно, но разговор ещё возможен</td><td>Меньше 8 ровных повторов — поднять кольца до груди. Все 12 лёгкие — опустить до середины бедра</td></tr>
+      <tr><td>3–6</td><td>На последнем повторе ещё 2 в запасе</td><td>Добавить 1–2 повтора или опустить кольца на один ориентир: грудь, пупок, середина бедра, колено</td></tr>
+      <tr><td>7–8</td><td>То же. На следующий день колени ходят как обычно</td><td>Четвёртый подход только в первом упражнении, и только если восстановление спокойное</td></tr>
+    </tbody>
+  </table></div>
+  <p>Скакалка с 7-й недели, и только если приседы и ходьба не злят сухожилия назавтра: 4 серии по 20 спокойных прыжков, отдых минута, колени мягкие. Если утром сухожилие злее — скакалка снова убирается. Ходьба остаётся выносливостью в любом случае.</p>
+
+  <h2>Живот</h2>
+  <p>Пресс живот не сжигает. Четыре килограмма за несколько месяцев — это небольшой ежедневный избыток, примерно лишний перекус или сладкий напиток. Убрать одну такую привычку, в каждый приём пищи класть белок размером с ладонь и овощи на половину тарелки. Сухожилиям белок нужен, голодать не надо.</p>
+  <p>Раз в неделю утром: вес после туалета и обхват на уровне пупка, спокойно, без втягивания. Ориентир — минус 0,2–0,4 кг в неделю. За 8 недель это около 2–3 кг и меньшая талия, если еда правда сдвинулась. Если три честные недели вес и талия стоят, сначала урезать порцию, а не добавлять четвёртую тяжёлую тренировку.</p>
+  <p class="muted">Прогиб выставляет живот вперёд даже без жира. Мост, жук и прямое тело на кольцах как раз про то, чтобы таз не уезжал в этот прогиб. Скручивания, «супермен» и подъём ног в висе сюда не входят.</p>
+
+  <h2>Каждый день, 2 минуты</h2>
+  <p>Сидя, пятка на полу, бедро расслаблено. Спокойно напрячь переднюю часть бедра, будто хотите выпрямить колено, 5 раз по 5 секунд на ногу. Без боли и без рук, дожимающих колено. Если колено отекает, подкашивается или почти не разгибается — это к врачу или физиотерапевту до того, как добавлять нагрузку.</p>
+
+  <div class="note stop">
+    <strong>Остановить упражнение</strong>
+    Боль в колене или пояснице выше 3 из 10. Назавтра походка хуже, чем сегодня. Прострел в ногу, онемение, отёк колена. В этих случаях упражнение убирается, а не «дожимается». Мышечная усталость на следующий день — нормальная. Сухожилие и резкая поясница — нет.
+  </div>
+</main>
+<script>
+  const buttons = document.querySelectorAll(".tabs button");
+  const panels = document.querySelectorAll("[data-panel]");
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const id = button.dataset.session;
+      buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== id; });
+    });
+  });
+</script>
+</body>
+</html>
