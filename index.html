@@ -93,9 +93,40 @@
       color: var(--bg);
       border-color: var(--ink);
     }
-    svg { width: 100%; height: auto; display: block; background: var(--card); border: 1px solid var(--line); }
+    .diagram { width: 100%; height: auto; display: block; background: var(--card); border: 1px solid var(--line); }
+    .cal-head, .legend, .entry { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .cal-head { justify-content: space-between; margin-top: 8px; }
+    .legend { margin: 8px 0; font-size: 14px; color: var(--muted); }
+    .sw { display: inline-block; width: 12px; height: 12px; margin-right: 4px; vertical-align: -1px; border: 1px solid var(--line); }
+    .sw.train, .day.train { background: var(--info); }
+    .sw.miss, .day.miss { background: var(--stop-bg); }
+    .sw.walk, .day.walk { background: var(--warn-bg); }
+    .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .cal span, .day {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      padding: 4px;
+    }
+    .cal span { border-color: transparent; background: transparent; color: var(--muted); font-size: 13px; min-height: 0; }
+    .day { cursor: pointer; text-align: left; }
+    .day.today { outline: 2px solid var(--accent); }
+    .entry label { font-size: 14px; color: var(--muted); }
+    .entry input, textarea {
+      font: inherit;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 6px 8px;
+    }
+    textarea { width: 100%; margin: 8px 0; }
+    .chart { width: 100%; height: 88px; display: block; background: var(--card); border: 1px solid var(--line); margin: 8px 0; }
+    .logs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
     @media (max-width: 720px) {
-      .stats { grid-template-columns: 1fr 1fr; }
+      .stats, .logs { grid-template-columns: 1fr 1fr; }
+      .logs { grid-template-columns: 1fr; }
       h1 { font-size: 28px; }
     }
   </style>
@@ -112,6 +143,53 @@
     <div class="stat"><b>75–76</b><span>кг, первая цель</span></div>
     <div class="stat"><b>3 × 40</b><span>мин тренировки в неделю</span></div>
   </div>
+
+  <h2>Дневник</h2>
+  <p class="muted">Только для вас. Записи остаются в этом браузере и никуда не отправляются. Другой телефон их не увидит.</p>
+  <p id="month-summary" class="small"></p>
+  <div class="cal-head">
+    <button type="button" id="cal-prev">Назад</button>
+    <strong id="cal-title"></strong>
+    <button type="button" id="cal-next">Дальше</button>
+  </div>
+  <div class="legend">
+    <span><i class="sw train"></i>Занятие</span>
+    <span><i class="sw miss"></i>Пропуск</span>
+    <span><i class="sw walk"></i>Ходьба</span>
+  </div>
+  <div class="cal" id="cal"></div>
+  <p class="small">Нажатие по дню переключает: занятие, пропуск, ходьба, затем пустой день.</p>
+
+  <div class="logs">
+    <form id="weight-form">
+      <h3>Вес</h3>
+      <div class="entry">
+        <label>Дата <input type="date" name="date" required></label>
+        <label>Кг <input type="number" name="kg" min="30" max="250" step="0.1" inputmode="decimal" required></label>
+        <button type="submit">Записать</button>
+      </div>
+      <p id="weight-delta" class="small"></p>
+      <svg id="weight-chart" class="chart" hidden viewBox="0 0 320 88" role="img" aria-label="Вес по датам"></svg>
+      <div class="wrap"><table><tbody id="weight-rows"></tbody></table></div>
+    </form>
+    <form id="waist-form">
+      <h3>Обхват на пупке</h3>
+      <div class="entry">
+        <label>Дата <input type="date" name="date" required></label>
+        <label>См <input type="number" name="cm" min="40" max="200" step="0.5" inputmode="decimal" required></label>
+        <button type="submit">Записать</button>
+      </div>
+      <p id="waist-delta" class="small"></p>
+      <div class="wrap"><table><tbody id="waist-rows"></tbody></table></div>
+    </form>
+  </div>
+  <details>
+    <summary>Копия записей</summary>
+    <p class="small">Если очистить данные браузера, дневник сотрётся. Этот текст можно сохранить у себя и вставить обратно.</p>
+    <textarea id="backup" rows="4" spellcheck="false"></textarea>
+    <button type="button" id="copy-backup">Выделить копию</button>
+    <button type="button" id="restore-backup">Вставить эту копию</button>
+  </details>
 
   <div class="note warn">
     <strong>Колени и поясница задают границы</strong>
@@ -138,7 +216,7 @@
 
   <h2>Куда ставить кольца</h2>
   <p>Встаньте прямо рядом с кольцами и выставьте их напротив ориентира на теле. Ремень короче — кольца ближе к потолку, тело остаётся почти вертикальным, легче. Ремень длиннее — кольца ближе к полу, тело ложится горизонтально, тяжелее. И тяга, и отжимание тяжелеют одинаково, когда кольца опускаются.</p>
-  <svg viewBox="0 0 640 210" role="img" aria-label="Две тяги сбоку: при кольцах на уровне пупка тело почти стоит, при кольцах на уровне колена тело почти лежит.">
+  <svg class="diagram" viewBox="0 0 640 210" role="img" aria-label="Две тяги сбоку: при кольцах на уровне пупка тело почти стоит, при кольцах на уровне колена тело почти лежит.">
     <text x="20" y="18" fill="currentColor" font-size="13">Кольца на пупке — легче</text>
     <text x="340" y="18" fill="currentColor" font-size="13">Кольца на колене — тяжелее</text>
     <line x1="20" y1="36" x2="300" y2="36" stroke="currentColor" opacity="0.35"/>
@@ -259,6 +337,197 @@
       panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== id; });
     });
   });
+
+  const KEY = "home-training-log-v1";
+  const MARKS = ["", "train", "miss", "walk"];
+  const MONTHS = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
+  const view = new Date();
+  view.setDate(1);
+
+  function iso(date) {
+    const z = (n) => String(n).padStart(2, "0");
+    return date.getFullYear() + "-" + z(date.getMonth() + 1) + "-" + z(date.getDate());
+  }
+  function load() {
+    try {
+      const data = JSON.parse(localStorage.getItem(KEY) || "");
+      if (!data || typeof data !== "object") throw new Error("empty");
+      data.days = data.days && typeof data.days === "object" ? data.days : {};
+      data.weights = Array.isArray(data.weights) ? data.weights : [];
+      data.waists = Array.isArray(data.waists) ? data.waists : [];
+      return data;
+    } catch (error) {
+      return { days: {}, weights: [], waists: [] };
+    }
+  }
+  function save(data) {
+    localStorage.setItem(KEY, JSON.stringify(data));
+    document.getElementById("backup").value = JSON.stringify(data);
+  }
+  function sorted(list) {
+    return list.slice().sort((a, b) => a.date < b.date ? 1 : -1);
+  }
+  function changeText(list, unit) {
+    if (!list.length) return "Пока нет записей.";
+    const newest = sorted(list);
+    const last = newest[0];
+    const prev = newest[1];
+    const first = newest[newest.length - 1];
+    let text = "Последнее: " + last.value + " " + unit + " (" + last.date + ")";
+    if (prev) text += ". К предыдущему: " + signed(last.value - prev.value) + " " + unit;
+    if (first !== last) text += ". С первой записи: " + signed(last.value - first.value) + " " + unit;
+    return text;
+  }
+  function signed(n) {
+    const rounded = Math.round(n * 10) / 10;
+    return (rounded > 0 ? "+" : "") + String(rounded).replace(".", ",");
+  }
+  function drawWeight(list) {
+    const chart = document.getElementById("weight-chart");
+    const points = sorted(list).slice().reverse();
+    if (points.length < 2) {
+      chart.hidden = true;
+      chart.innerHTML = "";
+      return;
+    }
+    const values = points.map((item) => item.value);
+    const min = Math.min.apply(null, values);
+    const max = Math.max.apply(null, values);
+    const span = max - min || 1;
+    const coords = points.map((item, index) => {
+      const x = points.length === 1 ? 160 : 8 + (index * 304) / (points.length - 1);
+      const y = 76 - ((item.value - min) / span) * 64;
+      return x.toFixed(1) + "," + y.toFixed(1);
+    });
+    chart.hidden = false;
+    chart.innerHTML = '<polyline fill="none" stroke="currentColor" stroke-width="2" points="' + coords.join(" ") + '"></polyline>';
+  }
+  function renderList(id, list, unit) {
+    const body = document.getElementById(id);
+    body.innerHTML = "";
+    sorted(list).forEach((item) => {
+      const row = document.createElement("tr");
+      const main = document.createElement("td");
+      main.textContent = item.date + " — " + item.value + " " + unit;
+      const action = document.createElement("td");
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Удалить";
+      remove.addEventListener("click", () => {
+        const data = load();
+        const key = id === "weight-rows" ? "weights" : "waists";
+        data[key] = data[key].filter((entry) => entry.date !== item.date);
+        save(data);
+        render();
+      });
+      action.appendChild(remove);
+      row.appendChild(main);
+      row.appendChild(action);
+      body.appendChild(row);
+    });
+  }
+  function renderCalendar(data) {
+    const year = view.getFullYear();
+    const month = view.getMonth();
+    document.getElementById("cal-title").textContent = MONTHS[month] + " " + year;
+    const grid = document.getElementById("cal");
+    grid.innerHTML = "";
+    ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].forEach((name) => {
+      const label = document.createElement("span");
+      label.textContent = name;
+      grid.appendChild(label);
+    });
+    const first = new Date(year, month, 1);
+    const offset = (first.getDay() + 6) % 7;
+    for (let i = 0; i < offset; i += 1) grid.appendChild(document.createElement("span"));
+    const days = new Date(year, month + 1, 0).getDate();
+    const today = iso(new Date());
+    let train = 0;
+    let miss = 0;
+    let walk = 0;
+    for (let day = 1; day <= days; day += 1) {
+      const date = iso(new Date(year, month, day));
+      const mark = data.days[date] || "";
+      if (mark === "train") train += 1;
+      if (mark === "miss") miss += 1;
+      if (mark === "walk") walk += 1;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "day" + (mark ? " " + mark : "") + (date === today ? " today" : "");
+      button.textContent = String(day);
+      button.addEventListener("click", () => {
+        const next = load();
+        const current = next.days[date] || "";
+        const index = (MARKS.indexOf(current) + 1) % MARKS.length;
+        if (MARKS[index]) next.days[date] = MARKS[index];
+        else delete next.days[date];
+        save(next);
+        render();
+      });
+      grid.appendChild(button);
+    }
+    document.getElementById("month-summary").textContent =
+      "В этом месяце: занятий " + train + ", пропусков " + miss + ", прогулок " + walk + ".";
+  }
+  function upsert(list, date, value) {
+    const rest = list.filter((item) => item.date !== date);
+    rest.push({ date: date, value: value });
+    return rest;
+  }
+  function bindMeasure(formId, key, field, min, max) {
+    const form = document.getElementById(formId);
+    form.elements.date.value = iso(new Date());
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const value = Number(String(form.elements[field].value).replace(",", "."));
+      if (!Number.isFinite(value) || value < min || value > max) return;
+      const data = load();
+      data[key] = upsert(data[key], form.elements.date.value, Math.round(value * 10) / 10);
+      save(data);
+      form.elements[field].value = "";
+      render();
+    });
+  }
+  function render() {
+    const data = load();
+    renderCalendar(data);
+    document.getElementById("weight-delta").textContent = changeText(data.weights, "кг");
+    document.getElementById("waist-delta").textContent = changeText(data.waists, "см");
+    drawWeight(data.weights);
+    renderList("weight-rows", data.weights, "кг");
+    renderList("waist-rows", data.waists, "см");
+    document.getElementById("backup").value = JSON.stringify(data);
+  }
+  document.getElementById("cal-prev").addEventListener("click", () => {
+    view.setMonth(view.getMonth() - 1);
+    render();
+  });
+  document.getElementById("cal-next").addEventListener("click", () => {
+    view.setMonth(view.getMonth() + 1);
+    render();
+  });
+  bindMeasure("weight-form", "weights", "kg", 30, 250);
+  bindMeasure("waist-form", "waists", "cm", 40, 200);
+  document.getElementById("copy-backup").addEventListener("click", () => {
+    const box = document.getElementById("backup");
+    box.focus();
+    box.select();
+  });
+  document.getElementById("restore-backup").addEventListener("click", () => {
+    try {
+      const data = JSON.parse(document.getElementById("backup").value);
+      if (!data || typeof data.days !== "object" || !Array.isArray(data.weights) || !Array.isArray(data.waists)) return;
+      save({
+        days: data.days,
+        weights: data.weights.filter((item) => item && item.date && typeof item.value === "number"),
+        waists: data.waists.filter((item) => item && item.date && typeof item.value === "number")
+      });
+      render();
+    } catch (error) {
+      document.getElementById("backup").value = JSON.stringify(load());
+    }
+  });
+  render();
 </script>
 </body>
 </html>
